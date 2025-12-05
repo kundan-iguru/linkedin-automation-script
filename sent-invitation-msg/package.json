@@ -1,0 +1,25 @@
+{
+    "name": "linkedin-connection-automation",
+    "version": "2.0.0",
+    "description": "LinkedIn Connection Automation with batch processing and personalized messages",
+    "main": "src/index.js",
+    "scripts": {
+        "start": "node src/index.js",
+        "batch": "node src/index.js data/contacts.csv",
+        "single": "node index-sent-invitation-msg.js",
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "keywords": [
+        "linkedin",
+        "automation",
+        "puppeteer",
+        "connection"
+    ],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "csv-parser": "^3.2.0",
+        "puppeteer-core": "^24.32.0",
+        "xlsx": "^0.18.5"
+    }
+}
