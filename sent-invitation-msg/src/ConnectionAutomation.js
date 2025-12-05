@@ -132,11 +132,16 @@ class ConnectionAutomation {
     recordResult(contact, result) {
         this.results.processed++;
 
+        const status = result.success ? 'sent' : 'failed';
+
         if (result.success) {
             this.results.successful++;
         } else {
             this.results.failed++;
         }
+
+        // Update CSV with status
+        this.dataLoader.updateContactStatus(contact, status);
 
         this.results.details.push({
             url: contact.url,
