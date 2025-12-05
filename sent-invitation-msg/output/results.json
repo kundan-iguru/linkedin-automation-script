@@ -1,0 +1,38 @@
+{
+  "startTime": "2025-12-05 10:43:23",
+  "endTime": "2025-12-05 10:48:08",
+  "totalContacts": 3,
+  "processed": 3,
+  "successful": 3,
+  "failed": 0,
+  "skipped": 0,
+  "details": [
+    {
+      "url": "http://www.linkedin.com/in/tmajchrowski",
+      "name": "Thomas",
+      "success": true,
+      "method": "More Dropdown → Connect",
+      "withNote": true,
+      "error": null,
+      "processedAt": "2025-12-05 10:44:28"
+    },
+    {
+      "url": "http://www.linkedin.com/in/ryanneu",
+      "name": "Ryan",
+      "success": true,
+      "method": "More Dropdown → Connect",
+      "withNote": true,
+      "error": null,
+      "processedAt": "2025-12-05 10:46:24"
+    },
+    {
+      "url": "http://www.linkedin.com/in/toddetchieson",
+      "name": "Todd",
+      "success": true,
+      "method": "More Dropdown → Connect",
+      "withNote": true,
+      "error": null,
+      "processedAt": "2025-12-05 10:48:08"
+    }
+  ]
+}

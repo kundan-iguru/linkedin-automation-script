@@ -3,7 +3,7 @@
  * Handles browser session management with Puppeteer
  */
 
-const puppeteer = require('puppeteer');
+const puppeteer = require('puppeteer-core');
 const CONFIG = require('../config/config');
 const { log, LogLevel } = require('../utils/logger');
 const { randomDelay, randomMouseMovement } = require('./HumanBehavior');

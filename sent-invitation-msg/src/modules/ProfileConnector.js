@@ -32,6 +32,24 @@ class ProfileConnector {
     }
 
     /**
+     * Parse message template with contact data
+     * Replaces {name}, {firstName}, {company}, {title} placeholders
+     * @param {string} template - Message template with placeholders
+     * @param {Object} contact - Contact object with data
+     * @returns {string} Parsed message
+     */
+    parseMessageTemplate(template, contact) {
+        const firstName = contact.name ? contact.name.split(' ')[0] : '';
+
+        return template
+            .replace(/{name}/g, contact.name || '')
+            .replace(/{firstName}/g, firstName)
+            .replace(/{company}/g, contact.company || '')
+            .replace(/{title}/g, contact.title || '')
+            .trim();
+    }
+
+    /**
      * Execute the full connection workflow for a contact
      * @param {Object} contact - Contact object with url, name, customMessage
      * @returns {Promise<Object>} Result object
@@ -65,8 +83,26 @@ class ProfileConnector {
             }
             result.method = connectResult.method;
 
-            // Step 2: Handle dialog and send invitation
-            const message = contact.customMessage || CONFIG.DEFAULT_MESSAGE;
+            // Step 2: Prepare message
+            // Priority: custom_message from CSV > MESSAGE_TEMPLATE > DEFAULT_MESSAGE
+            let message;
+            if (contact.customMessage && contact.customMessage.trim()) {
+                // Use custom message from CSV (also parse placeholders)
+                message = this.parseMessageTemplate(contact.customMessage, contact);
+                log(LogLevel.INFO, '📝 Using custom message from CSV');
+            } else if (CONFIG.MESSAGE_TEMPLATE) {
+                // Use template with placeholders
+                message = this.parseMessageTemplate(CONFIG.MESSAGE_TEMPLATE, contact);
+                log(LogLevel.INFO, '📝 Using message template');
+            } else {
+                // Fallback to default
+                message = CONFIG.DEFAULT_MESSAGE;
+                log(LogLevel.INFO, '📝 Using default message');
+            }
+
+            log(LogLevel.DEBUG, `Message preview: "${message.substring(0, 50)}..."`);
+
+            // Step 3: Handle dialog and send invitation
             const sendResult = await this.handleDialogAndSend(message, connectResult.expectsPopup);
 
             result.success = sendResult.success;

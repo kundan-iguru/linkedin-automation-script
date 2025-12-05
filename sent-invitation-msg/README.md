@@ -73,11 +73,37 @@ https://www.linkedin.com/in/janesmith/,Jane Smith,"Hello Jane, looking forward t
 https://www.linkedin.com/in/bobwilson/,Bob Wilson,
 ```
 
-> **Note:** If `custom_message` is empty, the default message from config will be used.
+> **Note:** If `custom_message` is empty, the **message template** from config will be used.
 
 ---
 
-## Project Structure
+## Message Template
+
+The message template is in `src/config/config.js`:
+
+```javascript
+MESSAGE_TEMPLATE: `Hi {firstName},
+
+I would like to join your network.
+
+Agenda:
+Exploring opportunities to collaborate and share ideas.`,
+```
+
+### Available Placeholders:
+
+| Placeholder | Description | Example |
+|-------------|-------------|---------|
+| `{name}` | Full name | John Doe |
+| `{firstName}` | First name only | John |
+| `{company}` | Company name | Google (if in CSV) |
+| `{title}` | Job title | Software Engineer (if in CSV) |
+
+### Message Priority:
+
+1. **custom_message from CSV** → Used if provided
+2. **MESSAGE_TEMPLATE** → Used with placeholder replacement
+3. **DEFAULT_MESSAGE** → Fallback if template fails
 
 ```
 sent-invitation-msg/

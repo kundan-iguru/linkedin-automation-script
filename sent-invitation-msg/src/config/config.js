@@ -75,8 +75,17 @@ const CONFIG = {
         resultsFile: path.join(__dirname, '..', '..', 'output', 'results.json'),
     },
 
-    // Default Connection Message (used if contact doesn't have custom_message)
-    DEFAULT_MESSAGE: 'Hi, I came across your profile and would love to connect with you. Looking forward to networking!',
+    // Message Template with placeholders
+    // Available placeholders: {name}, {firstName}, {company}, {title}
+    MESSAGE_TEMPLATE: `Hi {firstName},
+
+I would like to join your network.
+
+Agenda:
+Exploring opportunities to collaborate and share ideas.`,
+
+    // Default message (fallback if template fails)
+    DEFAULT_MESSAGE: 'Hi, I came across your profile and would love to connect with you!',
 
     // Processing Options
     PROCESSING: {

@@ -1,4 +1,4 @@
-import puppeteer from 'puppeteer-core';
+const puppeteer = require('puppeteer-core');
 
 // ============================================================================
 // CONFIGURATION
@@ -1274,10 +1274,10 @@ async function sendLinkedInConnection(profileUrl, customMessage = CONFIG.CONNECT
 // ============================================================================
 
 // Example usage - replace with target profile URL
-const TARGET_PROFILE = 'https://www.linkedin.com/in/dominique-piffardi-hasard-3b9136181/';
-
+const TARGET_PROFILE = 'https://www.linkedin.com/in/dasnico/';
+const Name = 'Dasnico';
 // Optional: Custom message for this connection
-const CUSTOM_MESSAGE = 'Hi, I came across your profile and would love to connect with you. Looking forward to networking!';
+const CUSTOM_MESSAGE = `Hi ${Name}, I came across your profile and would love to connect with you. Looking forward to networking!`;
 
 // Run the automation
 sendLinkedInConnection(TARGET_PROFILE, CUSTOM_MESSAGE)
