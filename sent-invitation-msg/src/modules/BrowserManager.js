@@ -3,6 +3,7 @@
  * Handles browser session management with Puppeteer
  */
 
+const fs = require('fs');
 const puppeteer = require('puppeteer-core');
 const CONFIG = require('../config/config');
 const { log, LogLevel } = require('../utils/logger');
@@ -24,6 +25,14 @@ class BrowserManager {
      */
     async launch() {
         log(LogLevel.INFO, 'Launching browser with saved profile...');
+
+        // Validation: Check if executable exists
+        if (!fs.existsSync(CONFIG.BROWSER.executablePath)) {
+            const errorMsg = `Chrome executable not found at: ${CONFIG.BROWSER.executablePath}`;
+            log(LogLevel.ERROR, errorMsg);
+            log(LogLevel.INFO, '👉 Please update CHROME_EXECUTABLE_PATH in .env file');
+            throw new Error(errorMsg);
+        }
 
         try {
             this.browser = await puppeteer.launch({

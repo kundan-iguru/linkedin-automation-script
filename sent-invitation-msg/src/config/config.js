@@ -17,6 +17,8 @@ const CONFIG = {
             '--disable-setuid-sandbox',
             '--disable-blink-features=AutomationControlled',
             '--disable-infobars',
+            '--no-default-browser-check',
+            `--profile-directory=${process.env.PROFILE_DIR || 'Default'}`,
         ],
     },
 
