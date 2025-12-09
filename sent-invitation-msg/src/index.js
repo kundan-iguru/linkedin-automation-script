@@ -9,6 +9,8 @@
  * @version 2.0.0
  */
 
+require('dotenv').config();
+
 const path = require('path');
 const ConnectionAutomation = require('./ConnectionAutomation');
 const { log, LogLevel } = require('./utils/logger');

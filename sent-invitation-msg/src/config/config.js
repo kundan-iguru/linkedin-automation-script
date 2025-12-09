@@ -9,8 +9,8 @@ const CONFIG = {
     // Browser Configuration
     BROWSER: {
         headless: false,
-        executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
-        userDataDir: 'C:\\Users\\Admin\\AppData\\Local\\Google\\Chrome\\User Data Puppeteer',
+        executablePath: process.env.CHROME_EXECUTABLE_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+        userDataDir: process.env.USER_DATA_DIR || 'C:\\Users\\Admin\\AppData\\Local\\Google\\Chrome\\User Data Puppeteer',
         viewport: { width: 1366, height: 768 },
         args: [
             '--no-sandbox',
@@ -77,7 +77,9 @@ const CONFIG = {
 
     // Message Template with placeholders
     // Available placeholders: {name}, {firstName}, {company}, {title}
-    MESSAGE_TEMPLATE: `Hi {firstName},
+    MESSAGE_TEMPLATE: process.env.MESSAGE_TEMPLATE
+        ? process.env.MESSAGE_TEMPLATE.replace(/\\n/g, '\n')
+        : `Hi {firstName},
 
 I would like to join your network.
 
